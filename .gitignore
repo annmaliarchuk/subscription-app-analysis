@@ -1,0 +1,9 @@
+# Connection details: never commit these
+.env
+
+# Raw data exports stay local
+data/raw/
+
+# System and Office temp files
+.DS_Store
+~$*

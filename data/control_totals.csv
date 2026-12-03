@@ -1,0 +1,12 @@
+metric,value,definition
+registered_users,5000,Rows in users
+trial_users,3831,Distinct users with a trial_start
+direct_payers,1150,Payers with no trial_start
+no_activity_users,19,Users with no transactions (signed up Aug 30-31 2025)
+payers,3602,Distinct users with at least one first_payment
+gross_revenue_usd,345340.03,Sum of positive amount_usd
+refunds_usd,-1777.03,Sum of amount_usd where type = refund
+net_revenue_usd,343563.00,Sum of all amount_usd
+paid_spend_usd,91780,Spend with a real country and channel
+shared_spend_usd,92750,Global SMM + Content spend
+total_spend_usd,184530,Paid + shared spend
