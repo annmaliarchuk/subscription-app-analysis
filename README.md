@@ -1,91 +1,83 @@
 # Subscription App Analysis: Trial Conversion, Channel ROI and Growth
 
-Analysing 5,000 users, 23,020 transactions and $184.5K of marketing spend for a language-learning subscription app, to find where revenue growth is profitable.
+Analysis of a language-learning subscription app: 5,000 users in 6 countries, February 2024 – August 2025. I used SQL, a spreadsheet model and Tableau to find where users drop off before paying, which acquisition channels pay back, and whether a Black Friday discount was worth it.
 
-> **Status: in progress.** Problem framing and data checks are done. Metrics, analysis, dashboard and recommendations are next.
+**[📊 Interactive dashboard (Tableau Public)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance)** · **[📄 Report (PDF)](report/Subscription_App_Analysis_Report.pdf)** · **[🗄️ SQL](sql/)** · **[📗 Workbook](excel/subscription_app_analysis.xlsx)**
 
-## The business problem
+## Business questions
 
-A language-learning app sells subscriptions after a 7-day free trial. Management has two concerns:
-
-1. Many users finish the trial but never pay.
-2. Nobody knows which acquisition channels pay back and which drain the marketing budget.
-
-## Questions
-
-**Main question: how can we grow net revenue profitably?**
-
-| | Question | Who acts on the answer |
+| | Question | For |
 |---|---|---|
-| A | Why don't trial users pay, and where is it worst? | Head of Product |
-| B | Which channels pay back, and which drain the budget? | Head of Marketing |
-| C | Is the business growing, and what moved the numbers? | CEO |
-
-The hypotheses for each question are in the [project brief](docs/01_project_brief.md).
-
-## Data
-
-There are four MySQL tables: `users`, `transactions`, `subscription_plans` and `marketing_spend`. They cover February 2024 to August 2025 and six countries, launched in three waves. See the [data dictionary](docs/02_data_dictionary.md).
-
-| Control total | Value |
-|---|---|
-| Registered users | 5,000 |
-| Trial users | 3,831 |
-| Paying users | 3,602 |
-| Net revenue | $343,563 |
-| Marketing spend | $184,530 |
-
-Every later number is checked against these totals ([control_totals.csv](data/control_totals.csv)).
-
-## What I learned about the data so far
-
-- **Some customers come back.** 231 users' "first payments" are actually repeats, and every one is tagged Win-back. So I count payers as distinct users, not rows.
-- **Half of the marketing spend can't be linked to a channel.** $92,750 is a global SMM and content budget. I'll show channel results both with and without it.
-- **Countries launched at different times.** The US launched in Feb 2024, the UK and DE in May 2024, and BR, MX and PL in Aug 2024. So I compare countries per user or at the same cohort age, never by totals.
-- **The newest users haven't finished their journey.** 19 users signed up in the last two days and have no activity yet. Conversion rates use only users who had time to convert.
-
-The full list of issues and decisions is in the [data quality log](docs/03_data_quality_log.md).
+| A | Where do users drop off before paying, and where is it worst? | Product |
+| B | Which acquisition channels pay back their cost? | Marketing |
+| C | Is the business growing, and what moved the numbers? | Management |
 
 ## Key findings
 
-*Coming after the analysis phase.*
+1. **The free trial is the biggest leak.** 1,379 of 3,831 trial users (36%) never paid. They are 98.6% of all users who never paid.
+2. **Country matters more than channel.** Trial → paid ranges from 71.8% in the US to 52.7% in Mexico (19 points). Between channels the gap is only 5 points.
+3. **Users who pay, stay.** 94% of Monthly payers renew at least once and churn is 6.6%. MRR grew from $605 to $29,055, but growth slowed from May 2025.
+4. **Marketing pays back 1.86x; Facebook Ads is the weakest paid channel** (LTV/CAC 1.46x). In the US its cost per paying user rose 75% after the iOS privacy change, while the other paid channels stayed at about $40.
+5. **Black Friday did not pay off.** 84% of its payers took the half-price Annual plan. Revenue per user so far is $28, against $90 for the early-November cohort: about $14k less, and still about $8k behind even if 90% renew at full price.
+6. **Refunds point to the end of the trial.** 51 of 77 refunds (66%) reverse the automatic charge right after the free trial.
 
-## Approach
+## Recommendations
 
-1. ✅ Frame the problem: [project brief](docs/01_project_brief.md)
-2. ✅ Know the data: [data dictionary](docs/02_data_dictionary.md), [data quality log](docs/03_data_quality_log.md), [SQL checks](sql/)
-3. ⬜ Define metrics and how they connect (driver tree): [definitions and assumptions](docs/04_definitions_and_assumptions.md)
-4. ⬜ Build the data layer in SQL
-5. ⬜ Analyse what happened, then why
-6. ⬜ Dashboard on Tableau Public
-7. ⬜ Report and recommendations
-8. ⬜ Final portfolio polish
+1. **Improve trial conversion, starting with Brazil and Mexico** (about +120 payers at Poland's level): trial reminders, local-language onboarding, a clear price before the trial ends.
+2. **Move part of the Facebook Ads budget to Google Ads and TikTok Ads.**
+3. **Test influencer campaigns with full cost tracking** before scaling them.
+4. **Replace the 50% Black Friday discount** with a smaller or targeted offer.
+5. **Remind users a day or two before the first charge** to cut refunds; A/B test the effect on conversion.
+
+The full list, with the reasoning behind each one, is in the [report](report/Subscription_App_Analysis_Report.pdf).
+
+## Dashboard
+
+Two linked dashboards on [Tableau Public](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance). Click an image to open the interactive version; the workbook file is in [tableau/](tableau/).
+
+**Business Performance:** KPI cards, subscription funnel, signup → paid and trial → paid by country, MRR with key events (market launches, iOS privacy change, Black Friday, Poland influencer campaign), LTV/CAC by country with and without global spend, and a cohort retention heatmap. Click a country to filter.
+
+[![Business Performance dashboard](images/dashboard_business_performance.png)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance)
+
+**Marketing Performance:** spend and ROAS cards, LTV/CAC by channel, paying users by channel, channel volume vs value, and Facebook CAC vs the other paid channels after the iOS change. Click a channel to filter.
+
+[![Marketing Performance dashboard](images/dashboard_marketing_performance.png)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/02-AcquisitionPerformance)
+
+## How I worked
+
+| Step | What I did | Where |
+|---|---|---|
+| 1. Check the data | Profiling, 12 data checks and control totals; every issue logged with a decision | [sql/01–03](sql/), [data quality log](docs/03_data_quality_log.md) |
+| 2. Define metrics | Definitions, assumptions, metric dictionary and driver tree | [definitions](docs/04_definitions_and_assumptions.md), [metrics](docs/05_metrics_and_driver_tree.md) |
+| 3. Query | 11 SQL files (CTEs, CASE, LEFT JOINs, window functions) → 34 result tables | [sql/](sql/), [data/](data/) |
+| 4. Calculate | Google Sheet (also as Excel): 18 analysis tabs, two views of retention, and 54 automatic checks that compare the formulas with the SQL results | [excel/](excel/) |
+| 5. Visualise | Two Tableau dashboards | [tableau/](tableau/) |
+| 6. Report | Findings, advanced analysis, recommendations and limitations | [report/](report/) |
+
+**Tools:** MySQL 8 · Google Sheets / Excel · Tableau Public
+
+## Limitations
+
+- Markets launched at different times, so countries are also compared on a 6-month LTV.
+- Half of the marketing spend (Global SMM + Content) has no channel or country; results are shown with and without it.
+- There is no ad-click, payment-attempt or app-usage data, so causes are narrowed down, not proven.
+- Some groups are small (for example 24–41 US Facebook signups per quarter); those results are directional.
+- The Black Friday Annual buyers renew only from November 2025, so the final result is not known yet.
 
 ## Repository
 
 ```
 subscription-app-analysis/
-├── README.md                          ← you are here
-├── docs/
-│   ├── 01_project_brief.md            ← problem, questions, hypotheses, missing data
-│   ├── 02_data_dictionary.md          ← tables, columns, example user journeys
-│   ├── 03_data_quality_log.md         ← issues found and what I decided
-│   └── 04_definitions_and_assumptions.md
-├── sql/
-│   ├── 01_profiling.sql               ← size, period and values of each table
-│   ├── 02_data_checks.sql             ← the questions I asked of the data
-│   └── 03_control_totals.sql          ← the numbers every result must match
-└── data/
-    ├── README.md
-    └── control_totals.csv
+├── README.md
+├── report/      ← final report (PDF)
+├── tableau/     ← dashboard workbook (.twbx, opens in Tableau Public)
+├── images/      ← dashboard screenshots
+├── excel/       ← calculation workbook (Excel / Google Sheets)
+├── sql/         ← 01–03 data checks, 04–11 analysis (MySQL 8)
+├── data/        ← result tables (CSV) made by the SQL, see data/README.md
+└── docs/        ← project brief, data dictionary, data quality log, definitions, metrics
 ```
-
-Coming later: `report/` (the final PDF) and `images/` (dashboard screenshots).
-
-## Tools
-
-MySQL · Google Sheets · Tableau
 
 ## How to run the SQL
 
-The queries are written for MySQL 8. Connection details are not in this repository. Copy `.env.example` to `.env` and fill it in for your own SQL client. `.env` is git-ignored.
+The queries are written for MySQL 8 and run in order (01 → 11). Each result query is marked with `-- Output: data/<file>.csv`. Connection details are not in this repository: copy `.env.example` to `.env` and fill it in for your own SQL client (`.env` is git-ignored).

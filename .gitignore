@@ -7,3 +7,8 @@ data/raw/
 # System and Office temp files
 .DS_Store
 ~$*
+
+# Tableau lock and backup files
+.~*
+*.twbr
+*.twbx~

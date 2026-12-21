@@ -1,0 +1,7 @@
+country,signups,trial_users,paid_after_trial,trial_no_payment,paid_without_trial,payers,renewed_users,upgraded_users,no_activity
+US,1300,1007,723,284,291,1014,755,215,2
+BR,1000,787,440,347,210,650,396,59,3
+DE,800,595,390,205,198,588,444,98,7
+UK,800,603,417,186,195,612,467,93,2
+MX,650,493,260,233,154,414,253,50,3
+PL,450,346,222,124,102,324,180,20,2

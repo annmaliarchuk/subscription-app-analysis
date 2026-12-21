@@ -1,0 +1,22 @@
+segment_type,segment,registered_users,payers
+country,BR,1000,650
+country,DE,800,588
+country,MX,650,414
+country,PL,450,324
+country,UK,800,612
+country,US,1300,1014
+platform,Android,2335,1622
+platform,iOS,2045,1530
+platform,Web,620,450
+channel,Apple Search Ads,692,512
+channel,ASO Organic,682,484
+channel,Facebook Ads,1014,716
+channel,Google Ads,1128,824
+channel,Influencer,321,223
+channel,Referral,407,285
+channel,TikTok Ads,756,558
+age_group,18-24,1401,1014
+age_group,25-34,1763,1264
+age_group,35-44,1037,754
+age_group,45-54,518,374
+age_group,55+,281,196

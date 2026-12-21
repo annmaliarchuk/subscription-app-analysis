@@ -1,0 +1,35 @@
+transaction_type,campaign,plan_id,transactions,users,amount
+first_payment,Discount,P02,18,18,235.47
+first_payment,Discount,P03,5,5,128.95
+first_payment,Discount,P04,167,167,4402.33
+first_payment,Discount,P05,6,6,770.94
+first_payment,No campaign,P02,2514,2514,34037.76
+first_payment,No campaign,P03,213,213,5825.07
+first_payment,No campaign,P04,560,560,28810.00
+first_payment,No campaign,P05,119,119,15747.31
+first_payment,Win-back,P02,202,194,2695.28
+first_payment,Win-back,P04,29,29,1524.91
+refund,No campaign,P02,57,57,-780.63
+refund,No campaign,P03,4,4,-102.56
+refund,No campaign,P04,14,14,-631.36
+refund,No campaign,P05,2,2,-262.48
+renewal,Email,P02,1135,864,15676.25
+renewal,Email,P03,24,24,673.56
+renewal,Email,P04,11,11,638.89
+renewal,No campaign,P02,12084,2209,166526.16
+renewal,No campaign,P03,363,155,10122.57
+renewal,No campaign,P04,69,69,3862.71
+renewal,Push Notification,P02,728,583,9989.92
+renewal,Push Notification,P03,14,14,396.46
+renewal,Push Notification,P04,8,8,445.12
+renewal,Win-back,P02,297,281,4079.43
+renewal,Win-back,P03,10,10,287.90
+renewal,Win-back,P04,1,1,43.19
+trial_start,Discount,P01,200,200,0.00
+trial_start,No campaign,P01,3631,3631,0.00
+upgrade,Email,P04,187,187,10327.73
+upgrade,Email,P05,45,45,6277.05
+upgrade,No campaign,P04,136,136,7725.44
+upgrade,No campaign,P05,28,28,3838.22
+upgrade,Push Notification,P04,110,110,6033.70
+upgrade,Push Notification,P05,29,29,4217.71

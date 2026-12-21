@@ -38,7 +38,7 @@ Management is concerned about two issues:
 
 ## Hypotheses
 
-Every hypothesis follows the same format: *I think… because… I'll check it by… I'm right if… I'm wrong if…*
+Every hypothesis follows the same format: *I think… because… I'll check it by… I'm right if… I'm wrong if…* The verdicts are in the [report](../report/Subscription_App_Analysis_Report.pdf).
 
 ### H1. Users who skip the trial renew more often · A · Funnel by country
 
@@ -96,7 +96,7 @@ I'll show users by country, platform, channel and age group, and name the bigges
 - **I'm right if** the ranking changes, especially at the top.
 - **I'm wrong if** the order stays the same.
 
-### Advanced tasks: first ideas, to be written in full later
+### Advanced tasks: first ideas (tested in the report)
 
 | Task | Branch | First idea |
 |---|---|---|

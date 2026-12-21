@@ -1,0 +1,43 @@
+country,acquisition_channel,trial_users,converted
+BR,Apple Search Ads,39,20
+BR,ASO Organic,110,65
+BR,Facebook Ads,230,132
+BR,Google Ads,91,44
+BR,Influencer,67,41
+BR,Referral,70,35
+BR,TikTok Ads,180,103
+DE,Apple Search Ads,116,80
+DE,ASO Organic,93,56
+DE,Facebook Ads,96,64
+DE,Google Ads,183,116
+DE,Influencer,13,7
+DE,Referral,42,31
+DE,TikTok Ads,52,36
+MX,Apple Search Ads,29,12
+MX,ASO Organic,54,29
+MX,Facebook Ads,149,82
+MX,Google Ads,67,30
+MX,Influencer,41,21
+MX,Referral,50,26
+MX,TikTok Ads,103,60
+PL,Apple Search Ads,22,15
+PL,ASO Organic,29,15
+PL,Facebook Ads,79,50
+PL,Google Ads,36,21
+PL,Influencer,77,48
+PL,Referral,27,17
+PL,TikTok Ads,76,56
+UK,Apple Search Ads,139,95
+UK,ASO Organic,72,45
+UK,Facebook Ads,97,64
+UK,Google Ads,177,128
+UK,Influencer,20,15
+UK,Referral,43,30
+UK,TikTok Ads,55,40
+US,Apple Search Ads,185,131
+US,ASO Organic,160,113
+US,Facebook Ads,135,100
+US,Google Ads,293,210
+US,Influencer,35,24
+US,Referral,88,60
+US,TikTok Ads,111,85
