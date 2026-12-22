@@ -49,7 +49,7 @@ Two linked dashboards on [Tableau Public](https://public.tableau.com/app/profile
 |---|---|---|
 | 1. Check the data | Profiling, 12 data checks and control totals; every issue logged with a decision | [sql/01–03](sql/), [data quality log](docs/03_data_quality_log.md) |
 | 2. Define metrics | Definitions, assumptions, metric dictionary and driver tree | [definitions](docs/04_definitions_and_assumptions.md), [metrics](docs/05_metrics_and_driver_tree.md) |
-| 3. Query | 11 SQL files (CTEs, CASE, LEFT JOINs, window functions) → 34 result tables | [sql/](sql/), [data/](data/) |
+| 3. Query | 12 SQL files (CTEs, CASE, LEFT JOINs, window functions) → 34 result tables | [sql/](sql/), [data/](data/) |
 | 4. Calculate | Google Sheet (also as an Excel file to download): 18 analysis tabs, two views of retention, and 54 automatic checks that compare the formulas with the SQL results | [Google Sheet](https://docs.google.com/spreadsheets/d/1CrhTPlNCNQA0afz3pC5Rp7iJkWkOhn8YSc3XEAOdNeE/edit), [excel/](excel/) |
 | 5. Visualise | Two Tableau dashboards | [tableau/](tableau/) |
 | 6. Report | Findings, advanced analysis, recommendations and limitations | [report/](report/) |
@@ -73,7 +73,7 @@ subscription-app-analysis/
 ├── tableau/     ← dashboard workbook (.twbx, opens in Tableau Public)
 ├── images/      ← dashboard screenshots and report figures
 ├── excel/       ← calculation workbook (Excel copy of the Google Sheet)
-├── sql/         ← 01–03 data checks, 04–11 analysis (MySQL 8)
+├── sql/         ← 00 raw data, 01–03 data checks, 04–11 analysis (MySQL 8)
 ├── data/        ← result tables (CSV) made by the SQL, see data/README.md
 └── docs/        ← project brief, data dictionary, data quality log, definitions, metrics
 ```

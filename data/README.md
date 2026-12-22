@@ -1,6 +1,6 @@
 # Data
 
-The source is a MySQL database with four tables: `users`, `transactions`, `subscription_plans` and `marketing_spend`. The [data dictionary](../docs/02_data_dictionary.md) describes every column. The raw tables are not in this repository.
+The source is a MySQL database with four tables: `users`, `transactions`, `subscription_plans` and `marketing_spend`. The [data dictionary](../docs/02_data_dictionary.md) describes every column. The raw tables are not in this folder: users and payments are in the [workbook](../excel/subscription_app_analysis.xlsx), returned by [00_raw_data.sql](../sql/00_raw_data.sql).
 
 **What's in this folder:** small result tables only. Each one is made by a query in [sql/](../sql/) and marked there with `-- Output: data/<file>.csv`. The query ID (e.g. 9.2) is the same as in the SQL document.
 
