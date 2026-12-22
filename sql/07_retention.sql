@@ -3,7 +3,7 @@
 --
 -- Retention is measured in two ways, the same as in the spreadsheet:
 --   Payment retention (tab "clients"):  the user made a payment in that calendar month.
---   Active subscription (tab "clients 2"): a payment still covers that calendar month.
+--   Active subscription (tab "clients2"): a payment still covers that calendar month.
 --     A Monthly payment covers the month it was paid in, Quarterly 3 months, Annual 12 months,
 --     Lifetime every month until the end of the data.
 -- Payment retention shows cash coming in. Active subscription shows who still has the product.
@@ -11,7 +11,7 @@
 -- is the effect of the longer plans.
 -- Cohort sizes (signups per month) are counted in the spreadsheet.
 
--- 1. Payment retention by signup cohort and country
+-- 7.1 Payment retention by signup cohort and country
 -- month_number = months between the signup month and the payment month (0 = signup month).
 -- Result: same numbers as the "Cohort Retention" tab, first table (from "clients").
 -- Output: data/cohort_paying_users.csv
@@ -25,11 +25,11 @@ WHERE t.transaction_type IN ('first_payment', 'renewal', 'upgrade')
 GROUP BY cohort_month, u.country, month_number
 ORDER BY cohort_month, u.country, month_number;
 
--- 2. Active subscription retention by signup cohort and country
+-- 7.2 Active subscription retention by signup cohort and country
 -- coverage -> every payment with the number of months it covers
 -- months   -> one row per month (marketing_spend has every month, so I reuse it)
 -- A payment covers a month if the month is 0 to (months_covered - 1) months after the payment month.
--- Result: same numbers as the "Cohort Retention" tab, second table (from "clients 2").
+-- Result: same numbers as the "Cohort Retention" tab, second table (from "clients2").
 -- Output: data/cohort_active_users.csv
 WITH coverage AS (
   SELECT user_id,
@@ -52,8 +52,8 @@ JOIN users u  ON u.user_id = c.user_id
 GROUP BY cohort_month, u.country, month_number
 ORDER BY cohort_month, u.country, month_number;
 
--- 3. Payment retention by acquisition channel
--- Same as query 1, grouped by channel instead of cohort and country.
+-- 7.3 Payment retention by acquisition channel
+-- Same as query 7.1, grouped by channel instead of cohort and country.
 -- Retention % = paying_users / signups of the cohorts old enough to reach that month
 -- The spreadsheet counts the signups and does the division.
 -- Output: data/channel_paying_users.csv
@@ -66,8 +66,8 @@ WHERE t.transaction_type IN ('first_payment', 'renewal', 'upgrade')
 GROUP BY u.acquisition_channel, month_number
 ORDER BY u.acquisition_channel, month_number;
 
--- 4. Active subscription retention by acquisition channel
--- Same as query 2, grouped by channel.
+-- 7.4 Active subscription retention by acquisition channel
+-- Same as query 7.2, grouped by channel.
 -- Output: data/channel_active_users.csv
 WITH coverage AS (
   SELECT user_id,
@@ -89,8 +89,8 @@ JOIN users u  ON u.user_id = c.user_id
 GROUP BY u.acquisition_channel, month_number
 ORDER BY u.acquisition_channel, month_number;
 
--- 5. First renewal rate by plan, path (trial or direct) and country
--- First payment = the first_payment row that is not a Win-back repeat (one per user, see data check 10).
+-- 7.5 First renewal rate by plan, path (trial or direct) and country
+-- First payment = the first_payment row that is not a Win-back repeat (one per user, see check 2.10).
 -- Only first payments whose renewal date (+5 days) is before the data ends, so users
 -- who could not renew yet are not counted as lost.
 -- Result: Monthly 94.1% (trial 94.3% vs direct 93.8%); Annual 89.7% (only 97 payers).
@@ -112,7 +112,7 @@ WHERE f.transaction_type = 'first_payment'
 GROUP BY p.plan_name, path, u.country
 ORDER BY p.plan_name, path, u.country;
 
--- 6. Churn by country
+-- 7.6 Churn by country
 -- Churned = no new payment within 2x the plan length after the last payment. Lifetime never churns.
 -- last_pay -> each payer's last payment date; joined back to find that payment's plan.
 -- Result: 238 of 3,602 payers (6.6%).

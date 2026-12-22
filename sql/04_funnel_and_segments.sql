@@ -3,7 +3,7 @@
 -- Method: first build one row per user with 1/0 flags (did the user start a trial,
 --         pay, renew, upgrade?), then add the flags up.
 
--- 1. Funnel by country
+-- 4.1 Funnel by country
 -- Result: 5,000 signups -> 3,831 trials -> 3,602 payers (2,452 after a trial + 1,150 direct)
 --         -> 2,495 renewed -> 535 upgraded.
 -- Output: data/funnel_by_country.csv
@@ -32,7 +32,7 @@ FROM user_flags
 GROUP BY country
 ORDER BY signups DESC;
 
--- 2. Users and payers by segment (country, platform, channel, age group)
+-- 4.2 Users and payers by segment (country, platform, channel, age group)
 -- One small query per segment, stacked with UNION ALL into one table.
 -- Output: data/users_by_segment.csv
 SELECT 'country' AS segment_type, u.country AS segment,

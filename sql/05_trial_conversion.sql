@@ -6,7 +6,7 @@
 -- Note: 51 trials started in the last 7 days of data and could not finish yet.
 --       Leaving them out changes the overall rate from 64.0% to 64.5%; no conclusion changes.
 
--- 1. By country and channel
+-- 5.1 By country and channel
 -- Result: 2,452 of 3,831 trial users paid (64.0%). US 71.8% ... MX 52.7%.
 -- Output: data/trial_by_country_channel.csv
 SELECT u.country,

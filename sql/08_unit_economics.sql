@@ -7,7 +7,7 @@
 --   CAC fully loaded  = (paid spend + Global SMM share) / payers
 --   LTV / CAC         = LTV / CAC. With these definitions it equals ROAS (net revenue / spend).
 
--- 1. By country
+-- 8.1 By country
 -- Result (fully loaded): US 2.13x ... PL 1.58x; total 1.86x.
 -- Output: data/unit_economics_by_country.csv
 SELECT r.country,
@@ -29,7 +29,7 @@ LEFT JOIN (SELECT country, SUM(spend_usd) AS paid_spend
        ON s.country = r.country
 ORDER BY r.country;
 
--- 2. By acquisition channel
+-- 8.2 By acquisition channel
 -- ASO Organic and Referral have no paid spend (NULL), so their paid-only CAC is not defined.
 -- Result: paid channels return 2.97x on their own spend ($272,350 / $91,780).
 -- Output: data/unit_economics_by_channel.csv
@@ -52,7 +52,7 @@ LEFT JOIN (SELECT channel, SUM(spend_usd) AS paid_spend
        ON s.channel = r.channel
 ORDER BY r.channel;
 
--- 3. Six-month LTV per payer by country (a fair comparison across launch dates)
+-- 8.3 Six-month LTV per payer by country (a fair comparison across launch dates)
 -- Only users who signed up Aug 2024 - Feb 2025 (all six markets live, everyone had 6 months),
 -- and only revenue from their first 180 days.
 -- Result: UK $84.38, US $81.28, DE $81.19 vs PL $59.89, MX $59.77, BR $55.46.
@@ -68,7 +68,7 @@ WHERE u.signup_date >= '2024-08-01' AND u.signup_date < '2025-03-01'
 GROUP BY u.country
 ORDER BY u.country;
 
--- 4. Price actually paid for the Monthly plan, by country (regional pricing)
+-- 8.4 Price actually paid for the Monthly plan, by country (regional pricing)
 -- Result: US/UK $14.99, DE $14.24, PL $11.99, MX $11.24, BR $10.79.
 SELECT u.country,
        t.amount_usd AS monthly_price,

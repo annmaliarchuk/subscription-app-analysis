@@ -3,9 +3,9 @@
 -- Facebook's cost is compared with the other paid channels in the same country and months,
 -- so a change that hits every channel (season, competition) is not blamed on Facebook.
 
--- 1. Paid channels by month and country: spend, signups and payers
+-- 10.1 Paid channels by month and country: spend, signups and payers
 -- payers = users who signed up that month through that channel and paid at least once.
--- CAC = spend / payers. This is the monthly detail behind query 3 and the Poland influencer campaign.
+-- CAC = spend / payers. This is the monthly detail behind query 10.3 and the Poland influencer campaign.
 -- Result (US): Facebook CAC $45 (Feb-Apr 2024) -> $79 (May-Jul 2024) while the other paid
 --              channels stayed at about $40. Facebook got 28% of the US budget in May-Jul,
 --              up from 23%, but brought fewer signups (24 vs 32).
@@ -37,7 +37,7 @@ LEFT JOIN signups s
 WHERE m.country <> 'Global'
 ORDER BY m.month, m.country, m.channel;
 
--- 2. Facebook signups by platform, in 3-month periods
+-- 10.2 Facebook signups by platform, in 3-month periods
 -- If the iOS change hurt Facebook, its iOS signups should fall more than its Android ones.
 -- Result (US): iOS share of Facebook signups 53% -> 50%. The numbers are too small
 --              (24-41 signups per period) to confirm or reject the iOS explanation.
@@ -58,8 +58,8 @@ WHERE acquisition_channel = 'Facebook Ads'
 GROUP BY period, country, platform
 ORDER BY period, country, platform;
 
--- 3. US: Facebook vs the other paid channels by 3-month period (for the dashboard)
--- Same inputs as query 1, grouped into the 3-month periods used in the report (Table 2).
+-- 10.3 US: Facebook vs the other paid channels by 3-month period (for the dashboard)
+-- Same inputs as query 10.1, grouped into the 3-month periods used in the report (Table 2).
 -- Influencer is left out: its spend is not fully recorded.
 -- Result: Facebook CAC $45 -> $79 in May-Jul 2024; other paid channels $40 -> $41.
 -- Output: data/facebook_cac_us_by_period.csv

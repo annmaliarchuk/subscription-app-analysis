@@ -19,7 +19,7 @@ Analysis of a language-learning subscription app: 5,000 users in 6 countries, Fe
 3. **Users who pay, stay.** 94% of Monthly payers renew at least once and churn is 6.6%. MRR grew from $605 to $29,055, but growth slowed from May 2025.
 4. **Marketing pays back 1.86x; Facebook Ads is the weakest paid channel** (LTV/CAC 1.46x). In the US its cost per paying user rose 75% after the iOS privacy change, while the other paid channels stayed at about $40.
 5. **Black Friday did not pay off.** 84% of its payers took the half-price Annual plan. Revenue per user so far is $28, against $90 for the early-November cohort: about $14k less, and still about $8k behind even if 90% renew at full price.
-6. **Refunds point to the end of the trial.** 51 of 77 refunds (66%) reverse the automatic charge right after the free trial.
+6. **Refunds are small, and no group stands out.** 77 refunds for $1,777 (0.5% of gross revenue), all 1–13 days after a first payment. The rate is about 2% on every plan, and almost the same after a free trial (2.1%) as for other first payments (1.9%).
 
 ## Recommendations
 
@@ -27,7 +27,7 @@ Analysis of a language-learning subscription app: 5,000 users in 6 countries, Fe
 2. **Move part of the Facebook Ads budget to Google Ads and TikTok Ads.**
 3. **Test influencer campaigns with full cost tracking** before scaling them.
 4. **Replace the 50% Black Friday discount** with a smaller or targeted offer.
-5. **Remind users a day or two before the first charge** to cut refunds; A/B test the effect on conversion.
+5. **Test a reminder a day or two before the first charge**, and measure its effect on refunds and on trial → paid with an A/B test.
 
 The full list, with the reasoning behind each one, is in the [report](report/Subscription_App_Analysis_Report.pdf).
 

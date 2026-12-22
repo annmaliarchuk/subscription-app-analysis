@@ -2,7 +2,7 @@
 -- Purpose: was the Black Friday promotion worth it?
 -- Compare the users who signed up during the promotion with neighbouring half-month cohorts.
 
--- 1. When did the discount run, and on which plans?
+-- 9.1 When did the discount run, and on which plans?
 -- Result: Nov 15 - Dec 11, 2024. 167 of 196 discounted first payments were the Annual plan,
 --         at about $26 instead of about $51 (regional prices).
 -- Output: data/bf_discount_by_plan.csv
@@ -17,12 +17,13 @@ WHERE transaction_type = 'first_payment'
 GROUP BY plan_id
 ORDER BY plan_id;
 
--- Queries 2-4 compare half-month signup cohorts, October - December 2024.
+-- Queries 9.2-9.4 compare half-month signup cohorts, October - December 2024.
 -- signup_period is text like '2024-11 (15-31)': the Black Friday cohort is '2024-11 (15-31)'.
 
--- 2. Signups, payers and Annual buyers by half-month cohort
--- First payments tagged Win-back are repeats of returning users, so they are left out (data check 10).
--- Result: Black Friday cohort: 234 signups, 165 payers, 139 bought Annual (84%), all 165 used the discount.
+-- 9.2 Signups, payers and Annual buyers by half-month cohort
+-- First payments tagged Win-back are repeats of returning users, so they are left out (check 2.10).
+-- Result: Black Friday cohort: 234 signups in 16 days (14.6 a day, about the same as 14.4 a day on Nov 1-14),
+--         165 payers, 139 bought Annual (84%), all 165 used the discount.
 -- Output: data/bf_cohorts.csv
 SELECT CONCAT(DATE_FORMAT(u.signup_date, '%Y-%m'),
               CASE WHEN DAY(u.signup_date) < 15 THEN ' (1-14)' ELSE ' (15-31)' END) AS signup_period,
@@ -39,8 +40,8 @@ WHERE u.signup_date >= '2024-10-01' AND u.signup_date < '2025-01-01'
 GROUP BY signup_period
 ORDER BY signup_period;
 
--- 3. Revenue in the first 90 days and to date, by half-month cohort
--- Revenue per user = revenue / registrations (query 2), calculated in the spreadsheet.
+-- 9.3 Revenue in the first 90 days and to date, by half-month cohort
+-- Revenue per user = revenue / registrations (query 9.2), calculated in the spreadsheet.
 -- Result: Black Friday cohort $21.12 per user in 90 days and $28.18 to date,
 --         vs $34.68 and $89.62 for the early-November cohort.
 -- Output: data/bf_revenue.csv
@@ -54,7 +55,7 @@ WHERE u.signup_date >= '2024-10-01' AND u.signup_date < '2025-01-01'
 GROUP BY signup_period
 ORDER BY signup_period;
 
--- 4. Users with an active plan on day 90, by half-month cohort
+-- 9.4 Users with an active plan on day 90, by half-month cohort
 -- Active on day 90 = a payment made by day 90 whose plan still runs after day 90
 -- (Lifetime never ends). active_d90_annual = active thanks to an Annual plan.
 -- Result: Black Friday cohort: 161 of 234 active (68.8%), and 139 of the 161 are on the Annual plan,
@@ -75,7 +76,7 @@ WHERE u.signup_date >= '2024-10-01' AND u.signup_date < '2025-01-01'
 GROUP BY signup_period
 ORDER BY signup_period;
 
--- 5. Paid marketing spend by month around Black Friday
+-- 9.5 Paid marketing spend by month around Black Friday
 -- Result: paid spend rose from $5,176 in October to $8,709 in November, then $5,060 in December.
 -- Output: data/bf_paid_spend_by_month.csv
 SELECT month,

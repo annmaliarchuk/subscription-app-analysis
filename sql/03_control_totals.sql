@@ -3,7 +3,7 @@
 -- If a chart or table doesn't add up to these, something is wrong.
 -- Saved results: data/control_totals.csv
 
--- 1. All control totals in one row
+-- 3.1 All control totals in one row
 SELECT
   (SELECT COUNT(*) FROM users)                                    AS registered_users,  -- 5,000
   (SELECT COUNT(DISTINCT user_id) FROM transactions
@@ -16,7 +16,7 @@ SELECT
   (SELECT SUM(amount_usd) FROM transactions)                      AS net_revenue,       -- 343,563.00
   (SELECT SUM(spend_usd) FROM marketing_spend)                    AS total_spend;       -- 184,530
 
--- 2. Reconciliation: every user is in exactly one group, and the groups add up to 5,000
+-- 3.2 Reconciliation: every user is in exactly one group, and the groups add up to 5,000
 --    trial users 3,831 + direct payers 1,150 + no activity 19 = 5,000
 --    (SUM(condition) counts the rows where the condition is true: a MySQL shortcut.)
 --    Trap: users with no transactions get NULL from the LEFT JOIN, and NULL = 0 is never true.
@@ -35,7 +35,7 @@ FROM (
   GROUP BY u.user_id
 ) AS per_user;
 
--- 3. Spend split: paid (country × channel) vs shared (Global)
+-- 3.3 Spend split: paid (country × channel) vs shared (Global)
 SELECT
   SUM(CASE WHEN country <> 'Global' THEN spend_usd ELSE 0 END) AS paid_spend,     -- 91,780
   SUM(CASE WHEN country =  'Global' THEN spend_usd ELSE 0 END) AS shared_spend,   -- 92,750

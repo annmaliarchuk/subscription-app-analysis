@@ -1,14 +1,16 @@
 -- 11_refunds_and_campaigns.sql
 -- Purpose: who asks for a refund, when, and what campaigns are attached to which payments.
 
--- 1. Every refund with the payment it reverses
+-- 11.1 Every refund with the payment it reverses
 -- The reversed payment = the user's latest payment on or before the refund (MAX of the dates).
 -- last_first_payment = the user's latest first payment before the refund; if it is the same
 -- date as paid_at, the refund reverses a first payment, not a renewal or upgrade.
 -- days_from_trial_start: a payment 8 days or less after the trial start is the automatic
 -- charge at the end of the free trial. NULL = the user never had a trial.
 -- Result: all 77 refunds reverse a first payment, 1-13 days after it (median 6).
---         51 of them (66%) reverse the automatic charge at the end of a free trial.
+--         51 of them (66%) reverse the automatic charge at the end of a free trial. Most first payments
+--         (64%) follow a trial, so this is not a sign of a trial problem: the refund rate is 2.1% after
+--         a trial and 1.9% for the other first payments.
 -- Output: data/refunds.csv
 SELECT r.transaction_id,
        r.user_id,
@@ -35,7 +37,7 @@ WHERE r.transaction_type = 'refund'
 GROUP BY r.transaction_id, r.user_id, u.country, u.acquisition_channel, r.plan_id, r.amount_usd, r.`date`
 ORDER BY r.`date`;
 
--- 2. Refunded users who came back later through a Win-back campaign
+-- 11.2 Refunded users who came back later through a Win-back campaign
 -- Result: 31 of the 76 refunded users paid again later through Win-back.
 -- Output: data/refunds_came_back.csv
 SELECT COUNT(DISTINCT r.user_id) AS refunded_users,
@@ -48,7 +50,7 @@ LEFT JOIN transactions w
       AND w.`date` > r.`date`
 WHERE r.transaction_type = 'refund';
 
--- 3. Refund rate by plan
+-- 11.3 Refund rate by plan
 -- Result: about 2% of first payments are refunded on every plan (Monthly 2.1%, Annual 1.9%).
 -- Output: data/refunds_by_plan.csv
 SELECT p.plan_name,
@@ -61,7 +63,7 @@ WHERE t.transaction_type IN ('first_payment', 'refund')
 GROUP BY p.plan_name
 ORDER BY first_payments DESC;
 
--- 4. What each campaign is attached to
+-- 11.4 What each campaign is attached to
 -- Result: Email and Push appear on renewals and upgrades only, never during a trial.
 --         Discount appears on first payments (Black Friday); Win-back on returning users.
 --         433 of the 535 upgrades are to the Annual plan.
@@ -75,7 +77,7 @@ FROM transactions
 GROUP BY transaction_type, campaign, plan_id
 ORDER BY transaction_type, campaign, plan_id;
 
--- 5. Win-back: users brought back, and how many renewed again afterwards
+-- 11.5 Win-back: users brought back, and how many renewed again afterwards
 -- Result: 223 users came back; 160 of them renewed again.
 SELECT COUNT(DISTINCT w.user_id) AS users_brought_back,
        COUNT(DISTINCT r.user_id) AS renewed_after_return
@@ -87,7 +89,7 @@ LEFT JOIN transactions r
 WHERE w.transaction_type = 'first_payment'
   AND w.campaign = 'Win-back';
 
--- 6. Influencer users who joined in a country-month with no recorded influencer spend
+-- 11.6 Influencer users who joined in a country-month with no recorded influencer spend
 -- Result: 175 of 321 Influencer users, so Influencer CAC is understated.
 SELECT u.country,
        COUNT(*) AS influencer_users,

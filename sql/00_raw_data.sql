@@ -3,7 +3,7 @@
 --          Its formulas (MRR, retention, clients, clients2) are built on them.
 -- The rows are not saved in data/: they are in the workbook.
 
--- 1. Users: one row per registered user (tab users)
+-- 0.1 Users: one row per registered user (tab users)
 SELECT user_id,
        DATE(signup_date) AS signup_date,
        country,
@@ -13,7 +13,7 @@ SELECT user_id,
 FROM users
 ORDER BY user_id;                              -- 5,000 rows
 
--- 2. Payments: one row per payment (tab transactions, columns A-F)
+-- 0.2 Payments: one row per payment (tab transactions, columns A-F)
 -- Trial starts ($0) and refunds are left out: they don't start or extend a paid plan.
 -- Refunds have their own tab (query 11.1).
 SELECT transaction_id,
