@@ -1,6 +1,5 @@
 -- 04_funnel_and_segments.sql
--- Purpose: the subscription funnel by country, who the users are,
---          and signup -> paid by signup month and channel.
+-- Purpose: the subscription funnel by country, and who the users are.
 -- Method: first build one row per user with 1/0 flags (did the user start a trial,
 --         pay, renew, upgrade?), then add the flags up.
 
@@ -59,19 +58,3 @@ SELECT 'age_group', u.age_group,
        COUNT(DISTINCT CASE WHEN t.transaction_type = 'first_payment' THEN t.user_id END)
 FROM users u LEFT JOIN transactions t ON t.user_id = u.user_id
 GROUP BY u.age_group;
-
--- 3. Signup -> paid by signup month and channel
--- Used for: the March 2024 dip (is it the channel mix?) and the 2025 slowdown.
--- Note: users who signed up in the last week of August 2025 had little time to pay.
--- Output: data/signup_cohorts_by_channel.csv
-SELECT DATE_FORMAT(u.signup_date, '%Y-%m') AS cohort_month,
-       u.acquisition_channel,
-       COUNT(*)         AS signups,
-       COUNT(p.user_id) AS payers
-FROM users u
-LEFT JOIN (SELECT DISTINCT user_id
-           FROM transactions
-           WHERE transaction_type = 'first_payment') AS p
-       ON p.user_id = u.user_id
-GROUP BY cohort_month, u.acquisition_channel
-ORDER BY cohort_month, u.acquisition_channel;

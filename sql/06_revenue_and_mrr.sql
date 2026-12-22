@@ -1,5 +1,5 @@
 -- 06_revenue_and_mrr.sql
--- Purpose: revenue, signups and MRR by month (is the business growing?).
+-- Purpose: revenue and MRR by month (is the business growing?).
 
 -- 1. Revenue and new payers by month and country
 -- Net revenue = SUM of all amounts, so refunds (negative rows) are already subtracted.
@@ -28,16 +28,7 @@ WHERE t.transaction_type <> 'trial_start'
 GROUP BY month, p.plan_name
 ORDER BY month, p.plan_name;
 
--- 3. Signups by month and country
--- Output: data/signups_by_month_country.csv
-SELECT DATE_FORMAT(signup_date, '%Y-%m') AS month,
-       country,
-       COUNT(*) AS signups
-FROM users
-GROUP BY month, country
-ORDER BY month, country;
-
--- 4. MRR and active subscribers by month and country
+-- 3. MRR and active subscribers by month and country
 -- Same rule as the helper columns in the "transactions" tab of the spreadsheet:
 --   end_date     = payment date + 30 / 90 / 365 days (Monthly / Quarterly / Annual); Lifetime never ends
 --   next_payment = the user's next payment date (like MINIFS in the sheet)

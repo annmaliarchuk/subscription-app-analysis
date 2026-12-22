@@ -5,12 +5,11 @@
 
 -- 1. Paid channels by month and country: spend, signups and payers
 -- payers = users who signed up that month through that channel and paid at least once.
--- The spreadsheet calculates: cost per signup = spend / signups, CAC = spend / payers,
--- and Facebook's share of the month's paid budget = Facebook spend / all paid spend.
+-- CAC = spend / payers. This is the monthly detail behind query 3 and the Poland influencer campaign.
 -- Result (US): Facebook CAC $45 (Feb-Apr 2024) -> $79 (May-Jul 2024) while the other paid
 --              channels stayed at about $40. Facebook got 28% of the US budget in May-Jul,
 --              up from 23%, but brought fewer signups (24 vs 32).
--- Output: data/channel_month_economics.csv
+--              Influencer in Poland, March 2025: $1,500 -> 58 signups, 38 payers, $39.47 per payer.
 WITH signups AS (
   SELECT DATE_FORMAT(u.signup_date, '%Y-%m') AS month,
          u.country,

@@ -70,7 +70,6 @@ ORDER BY u.country;
 
 -- 4. Price actually paid for the Monthly plan, by country (regional pricing)
 -- Result: US/UK $14.99, DE $14.24, PL $11.99, MX $11.24, BR $10.79.
--- Output: data/monthly_price_by_country.csv
 SELECT u.country,
        t.amount_usd AS monthly_price,
        COUNT(*)     AS payments

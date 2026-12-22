@@ -9,7 +9,7 @@
 -- Payment retention shows cash coming in. Active subscription shows who still has the product.
 -- Users on Quarterly and Annual plans don't pay every month, so the gap between the two
 -- is the effect of the longer plans.
--- Cohort sizes (signups per month) come from query 6.3.
+-- Cohort sizes (signups per month) are counted in the spreadsheet.
 
 -- 1. Payment retention by signup cohort and country
 -- month_number = months between the signup month and the payment month (0 = signup month).
@@ -55,7 +55,7 @@ ORDER BY cohort_month, u.country, month_number;
 -- 3. Payment retention by acquisition channel
 -- Same as query 1, grouped by channel instead of cohort and country.
 -- Retention % = paying_users / signups of the cohorts old enough to reach that month
--- (cohort sizes by channel: query 4.3). The division is done in the spreadsheet.
+-- The spreadsheet counts the signups and does the division.
 -- Output: data/channel_paying_users.csv
 SELECT u.acquisition_channel,
        PERIOD_DIFF(DATE_FORMAT(t.`date`, '%Y%m'), DATE_FORMAT(u.signup_date, '%Y%m')) AS month_number,

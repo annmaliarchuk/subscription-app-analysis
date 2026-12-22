@@ -7,7 +7,7 @@
 -- date as paid_at, the refund reverses a first payment, not a renewal or upgrade.
 -- days_from_trial_start: a payment 8 days or less after the trial start is the automatic
 -- charge at the end of the free trial. NULL = the user never had a trial.
--- Result: all 77 refunds reverse a first payment, 0-13 days after it (median 6).
+-- Result: all 77 refunds reverse a first payment, 1-13 days after it (median 6).
 --         51 of them (66%) reverse the automatic charge at the end of a free trial.
 -- Output: data/refunds.csv
 SELECT r.transaction_id,
@@ -64,7 +64,7 @@ ORDER BY first_payments DESC;
 -- 4. What each campaign is attached to
 -- Result: Email and Push appear on renewals and upgrades only, never during a trial.
 --         Discount appears on first payments (Black Friday); Win-back on returning users.
--- Output: data/campaigns_by_type.csv
+--         433 of the 535 upgrades are to the Annual plan.
 SELECT transaction_type,
        COALESCE(campaign, 'No campaign') AS campaign,
        plan_id,
@@ -77,7 +77,6 @@ ORDER BY transaction_type, campaign, plan_id;
 
 -- 5. Win-back: users brought back, and how many renewed again afterwards
 -- Result: 223 users came back; 160 of them renewed again.
--- Output: data/winback_followup.csv
 SELECT COUNT(DISTINCT w.user_id) AS users_brought_back,
        COUNT(DISTINCT r.user_id) AS renewed_after_return
 FROM transactions w
@@ -90,7 +89,6 @@ WHERE w.transaction_type = 'first_payment'
 
 -- 6. Influencer users who joined in a country-month with no recorded influencer spend
 -- Result: 175 of 321 Influencer users, so Influencer CAC is understated.
--- Output: data/influencer_spend_coverage.csv
 SELECT u.country,
        COUNT(*) AS influencer_users,
        SUM(CASE WHEN s.spend IS NULL THEN 1 ELSE 0 END) AS joined_without_recorded_spend
