@@ -2,7 +2,7 @@
 
 Analysis of a language-learning subscription app: 5,000 users in 6 countries, February 2024 – August 2025. I used SQL, a spreadsheet model and Tableau to find where users drop off before paying, which acquisition channels pay back, and whether a Black Friday discount was worth it.
 
-**[📊 Interactive dashboard (Tableau Public)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance)** · **[📄 Report (PDF)](report/Subscription_App_Analysis_Report.pdf)** · **[🗄️ SQL](sql/)** · **[📗 Workbook](excel/subscription_app_analysis.xlsx)**
+**[📊 Interactive dashboard (Tableau Public)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance)** · **[📄 Report (PDF)](report/Subscription_App_Analysis_Report.pdf)** · **[🗄️ SQL](sql/)** · **[📗 Workbook (Google Sheets)](https://docs.google.com/spreadsheets/d/1CrhTPlNCNQA0afz3pC5Rp7iJkWkOhn8YSc3XEAOdNeE/edit)**
 
 ## Business questions
 
@@ -14,7 +14,7 @@ Analysis of a language-learning subscription app: 5,000 users in 6 countries, Fe
 
 ## Key findings
 
-1. **The free trial is the biggest leak.** 1,379 of 3,831 trial users (36%) never paid. They are 98.6% of all users who never paid.
+1. **The free trial is the biggest leak.** 3,831 of 5,000 users started a trial, and 1,379 of them (36%) never paid. Almost no one is lost outside the trial: of all 1,398 users who never paid, only 19 had not started one, and they signed up in the last two days of the data. The loss is highest in Mexico (47% of trial users) and Brazil (44%), and lowest in the US (28%).
 2. **Country matters more than channel.** Trial → paid ranges from 71.8% in the US to 52.7% in Mexico (19 points). Between channels the gap is only 5 points.
 3. **Users who pay, stay.** 94% of Monthly payers renew at least once and churn is 6.6%. MRR grew from $605 to $29,055, but growth slowed from May 2025.
 4. **Marketing pays back 1.86x; Facebook Ads is the weakest paid channel** (LTV/CAC 1.46x). In the US its cost per paying user rose 75% after the iOS privacy change, while the other paid channels stayed at about $40.
@@ -41,7 +41,7 @@ Two linked dashboards on [Tableau Public](https://public.tableau.com/app/profile
 
 **Marketing Performance:** spend and ROAS cards, LTV/CAC by channel, paying users by channel, channel volume vs value, and Facebook CAC vs the other paid channels after the iOS change. Click a channel to filter.
 
-[![Marketing Performance dashboard](images/dashboard_marketing_performance.png)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/02-AcquisitionPerformance)
+[![Marketing Performance dashboard](images/dashboard_marketing_performance.png)](https://public.tableau.com/app/profile/hanna.maliarchuk/viz/subscription_app_analysis/01-BusinessPerformance)
 
 ## How I worked
 
@@ -50,7 +50,7 @@ Two linked dashboards on [Tableau Public](https://public.tableau.com/app/profile
 | 1. Check the data | Profiling, 12 data checks and control totals; every issue logged with a decision | [sql/01–03](sql/), [data quality log](docs/03_data_quality_log.md) |
 | 2. Define metrics | Definitions, assumptions, metric dictionary and driver tree | [definitions](docs/04_definitions_and_assumptions.md), [metrics](docs/05_metrics_and_driver_tree.md) |
 | 3. Query | 11 SQL files (CTEs, CASE, LEFT JOINs, window functions) → 34 result tables | [sql/](sql/), [data/](data/) |
-| 4. Calculate | Google Sheet (also as Excel): 18 analysis tabs, two views of retention, and 54 automatic checks that compare the formulas with the SQL results | [excel/](excel/) |
+| 4. Calculate | Google Sheet (also as an Excel file to download): 18 analysis tabs, two views of retention, and 54 automatic checks that compare the formulas with the SQL results | [Google Sheet](https://docs.google.com/spreadsheets/d/1CrhTPlNCNQA0afz3pC5Rp7iJkWkOhn8YSc3XEAOdNeE/edit), [excel/](excel/) |
 | 5. Visualise | Two Tableau dashboards | [tableau/](tableau/) |
 | 6. Report | Findings, advanced analysis, recommendations and limitations | [report/](report/) |
 
@@ -71,13 +71,9 @@ subscription-app-analysis/
 ├── README.md
 ├── report/      ← final report (PDF)
 ├── tableau/     ← dashboard workbook (.twbx, opens in Tableau Public)
-├── images/      ← dashboard screenshots
-├── excel/       ← calculation workbook (Excel / Google Sheets)
+├── images/      ← dashboard screenshots and report figures
+├── excel/       ← calculation workbook (Excel copy of the Google Sheet)
 ├── sql/         ← 01–03 data checks, 04–11 analysis (MySQL 8)
 ├── data/        ← result tables (CSV) made by the SQL, see data/README.md
 └── docs/        ← project brief, data dictionary, data quality log, definitions, metrics
 ```
-
-## How to run the SQL
-
-The queries are written for MySQL 8 and run in order (01 → 11). Each result query is marked with `-- Output: data/<file>.csv`. Connection details are not in this repository: copy `.env.example` to `.env` and fill it in for your own SQL client (`.env` is git-ignored).
