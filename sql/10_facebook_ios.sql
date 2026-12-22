@@ -7,7 +7,8 @@
 -- payers = users who signed up that month through that channel and paid at least once.
 -- CAC = spend / payers. This is the monthly detail behind query 10.3 and the Poland influencer campaign.
 -- Result (US): Facebook CAC $45 (Feb-Apr 2024) -> $79 (May-Jul 2024) while the other paid
---              channels stayed at about $40. Facebook got 28% of the US budget in May-Jul,
+--              channels together stayed at about $40 (Apple Search $38 -> $47, TikTok $32 -> $36,
+--              Google $45 -> $39). Facebook got 28% of the US budget in May-Jul,
 --              up from 23%, but brought fewer signups (24 vs 32).
 --              Influencer in Poland, March 2025: $1,500 -> 58 signups, 38 payers, $39.47 per payer.
 WITH signups AS (
@@ -39,8 +40,8 @@ ORDER BY m.month, m.country, m.channel;
 
 -- 10.2 Facebook signups by platform, in 3-month periods
 -- If the iOS change hurt Facebook, its iOS signups should fall more than its Android ones.
--- Result (US): iOS share of Facebook signups 53% -> 50%. The numbers are too small
---              (24-41 signups per period) to confirm or reject the iOS explanation.
+-- Result (US): iOS signups 17 -> 12, Android 8 -> 10. This fits the iOS explanation, but the
+--              numbers are too small (24-41 signups per period) to confirm or reject it.
 -- Output: data/facebook_signups_by_platform.csv
 SELECT CASE
          WHEN signup_date < '2024-05-01' THEN '1. Feb-Apr 2024'

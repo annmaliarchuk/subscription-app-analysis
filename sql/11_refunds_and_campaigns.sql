@@ -5,12 +5,12 @@
 -- The reversed payment = the user's latest payment on or before the refund (MAX of the dates).
 -- last_first_payment = the user's latest first payment before the refund; if it is the same
 -- date as paid_at, the refund reverses a first payment, not a renewal or upgrade.
--- days_from_trial_start: a payment 8 days or less after the trial start is the automatic
--- charge at the end of the free trial. NULL = the user never had a trial.
+-- days_from_trial_start: a payment 8 days or less after the trial start is a first payment
+-- that follows the free trial. NULL = the user never had a trial.
 -- Result: all 77 refunds reverse a first payment, 1-13 days after it (median 6).
---         51 of them (66%) reverse the automatic charge at the end of a free trial. Most first payments
---         (64%) follow a trial, so this is not a sign of a trial problem: the refund rate is 2.1% after
---         a trial and 1.9% for the other first payments.
+--         51 of them (66%) follow a free trial, but so do most first payments (64%), so this is not
+--         a sign of a trial problem: the refund rate is 2.1% after a trial and 1.9% for the other
+--         first payments.
 -- Output: data/refunds.csv
 SELECT r.transaction_id,
        r.user_id,

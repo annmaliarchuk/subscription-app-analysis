@@ -77,4 +77,4 @@ The last link isn't a real key. Spend can only be matched to users as a group (c
 
 - **U000008: trial, never paid.** Started a trial on 2024-02-05 and has no other transactions.
 - **U000004: paid without a trial.** First payment of $14.99 (Monthly) on 2024-02-03, then renewed every month until August 2025: 18 renewals. Two renewals carry a Push Notification tag.
-- **U000005: trial, refund, came back.** Started a trial on 2024-02-04 and was charged $14.99 on day 7 (2024-02-11). Refunded the next morning, probably an automatic charge the user forgot to cancel. Paid again on 2024-04-10 through a Win-back campaign, and has renewed monthly since: 16 renewals, two tagged Email.
+- **U000005: trial, refund, came back.** Started a trial on 2024-02-04 and was charged $14.99 on day 7 (2024-02-11). Refunded the next morning; the data does not say why. Paid again on 2024-04-10 through a Win-back campaign, and has renewed monthly since: 16 renewals, two tagged Email.
